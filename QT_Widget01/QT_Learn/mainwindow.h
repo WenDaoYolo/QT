@@ -10,6 +10,7 @@
 #include<QPixmap>
 #include<QLabel>
 #include<QDialog>
+#include<QWidget>
 
 class MainWindow:public QMainWindow
 {

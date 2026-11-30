@@ -24,9 +24,9 @@ void MainWindow::PopHint()
 MainWindow::MainWindow(QWidget* parent):QMainWindow(parent)
 {
     //1.
-    setWindowTitle("Calculate V1.0");                                                               //窗口标题
-    resize(700,200);                                                                                         //窗口的默认大小(可调整)
-    this->setFixedSize(700,200);                                                                      //窗口的默认大小(最大化、宽高不可调整，优先级更高)
+    this->setWindowTitle("Calculate V1.0");                                                     //窗口标题
+    this->resize(700,200);                                                                                //窗口的默认大小(可调整)
+    this->setFixedSize(700,200);                                                                      //窗口的默认固定大小(最大化、宽高不可调整，优先级更高)
     this->setStyleSheet("color:white;");                                                           //设置窗口中全局部件的样式(类 css机制语法，文本色)
 
     //2.
@@ -63,15 +63,15 @@ MainWindow::MainWindow(QWidget* parent):QMainWindow(parent)
     L1->addItem("暂停");
     L1->addItem("结束");
 
-    //7.QPixmap p1("....");                                          //加载图像文件
+    //7.QPixmap p1("....");                                           //加载图像文件
 
     //8.
-    QHBoxLayout* h_layout1=new QHBoxLayout;      //创建水平布局器(其中的部件按水平方式排列)
+    QHBoxLayout* h_layout1=new QHBoxLayout;       //创建水平布局器(其中的部件按水平方式排列)
     QVBoxLayout* v_layout1=new QVBoxLayout;       //创建垂直布局器(其中的部件按垂直方式排列)
-    h_layout1->addWidget(b1);                                //将按钮1加入水平布局器
-    h_layout1->addWidget(b2);                                //将按钮2加入水平布局器
-    h_layout1->addWidget(l1);
-    h_layout1->addWidget(L1);
+    h_layout1->addWidget(b1);                                 //将按钮1加入水平布局器
+    h_layout1->addWidget(b2);                                 //将按钮2加入水平布局器
+    h_layout1->addWidget(l1);                                  //将输入框加入水平布局器
+    h_layout1->addWidget(L1);                                 //将组件列表加入水平布局器
     v_layout1->addWidget(Ll1);                                //将标签加入垂直布局器
     v_layout1->addWidget(Ll2);                                //将标签加入垂直布局器
     h_layout1->addLayout(v_layout1);                    //布局器的嵌套，将垂直布局器作为部件加入水平布局器

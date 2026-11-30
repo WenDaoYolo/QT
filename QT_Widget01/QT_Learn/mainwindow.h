@@ -11,7 +11,7 @@
 #include<QLabel>
 #include<QDialog>
 #include<QWidget>
-
+#include<QList>
 #include<QMenu>
 #include<QAction>
 

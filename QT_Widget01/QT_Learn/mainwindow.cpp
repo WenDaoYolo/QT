@@ -82,13 +82,19 @@ MainWindow::MainWindow(QWidget* parent):QMainWindow(parent)
     b2->setMenu(menu);
 
     //4.
-    QLineEdit* l1=new QLineEdit(this);                                                             //输入框
+    QLineEdit* l1=new QLineEdit;                                                                    //输入框
+    l1->setEchoMode(QLineEdit::Password);
+    //l1->setEchoMode(QLineEdit::NoEcho);
+    //l1->setEchoMode(QLineEdit::Normal);
+    l1->setPlaceholderText("请输入密码");
 
     //5.
     QLabel* Ll1=new QLabel("计算器软件",this);                                               //文本标签1
     Ll1->setStyleSheet(style2);
     QLabel* Ll2=new QLabel("计算器硬件",this);                                               //文本标签2
     Ll2->setStyleSheet(style2);
+    Ll1->setText("CPU");
+    std::cout<<Ll1->text().toStdString()<<std::endl;
 
     //6.
     QListWidget* L1=new QListWidget(this);

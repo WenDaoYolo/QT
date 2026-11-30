@@ -12,6 +12,9 @@
 #include<QDialog>
 #include<QWidget>
 
+#include<QMenu>
+#include<QAction>
+
 class MainWindow:public QMainWindow
 {
     private:

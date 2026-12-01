@@ -8,15 +8,15 @@ void MainWindow::WindowMessage(const char* str)
 
 void MainWindow::PopHint()
 {
-    QDialog* d1=new QDialog(this);                                                         //创建对话框
-    d1->setWindowTitle("Child Window");                                                 //设置窗口标题
-    d1->setFixedSize(300,200);                                                                //设置对话框固定大小
-    QLabel* hint=new QLabel("这是一个新窗口",this);                                //为对话框添加标签和布局
+    QDialog* d1=new QDialog;                                                                 //创建对话框
+    d1->setWindowTitle("Child Window");                                                  //设置窗口标题
+    d1->setFixedSize(300,400);                                                                //设置对话框固定大小
+    QLabel* hint=new QLabel("这是一个新窗口",this);                                  //为对话框添加标签和布局
     QHBoxLayout* lbox=new QHBoxLayout;
     lbox->addWidget(hint);
     d1->setLayout(lbox);
 
-    d1->setModal(false);                                                                          //true：模态，阻塞主窗口，必须等对话框关闭后才能响应主窗口事件，调用exec()进入事件循环
+    d1->setModal(false);                                                                           //true：模态，阻塞主窗口，必须等对话框关闭后才能响应主窗口事件，调用exec()进入事件循环
                                                                                                                //false：非模态，不阻塞主窗口，可同时响应主窗口和对话框的事件，调用show()方法来独立显示
     d1->show();
 }
@@ -73,6 +73,11 @@ MainWindow::MainWindow(QWidget* parent):QMainWindow(parent)
     menu->insertAction(menus.first(),new QAction("SS"));   //menus's first before：AA
     menu->insertActions(menu->actions().first(),menus2); //menu ‘s first before：01
 
+
+    auto ac1=new QAction("hi");
+    auto ac2=new QAction;
+    ac1->setText("0001");
+
     QMenu* other=menu->addMenu("其他");
     other->addAction("001");
     other->addAction("002");
@@ -87,6 +92,7 @@ MainWindow::MainWindow(QWidget* parent):QMainWindow(parent)
     //l1->setEchoMode(QLineEdit::NoEcho);
     //l1->setEchoMode(QLineEdit::Normal);
     l1->setPlaceholderText("请输入密码");
+    l1->setValidator(new QIntValidator);
 
     //5.
     QLabel* Ll1=new QLabel("计算器软件",this);                                               //文本标签1
@@ -119,10 +125,14 @@ MainWindow::MainWindow(QWidget* parent):QMainWindow(parent)
     h_layout1->addLayout(v_layout1);                    //布局器的嵌套，将垂直布局器作为部件加入水平布局器
     h_layout1->addWidget(Ll1);
     QWidget* centralWidget = new QWidget(this);    //因为窗口继承的是QMainWindow，特殊结构，所以不能直接在上面布局，需创建一个部件，在部件上布局，若继承普通的QWidget或Dialog则可直接布局
-    centralWidget->setLayout(h_layout1);              //将布局应用到父窗口的中央部件上
+    centralWidget->setLayout(h_layout1);              //将布局应用到父窗口的部件上
     this->setCentralWidget(centralWidget);              //将其设置为中央部件(垂直+水平对齐，会随窗口自动调整)，或者手动设置部件的位置
 
-    //1000 + 4000 + 2800 +2800 +2000 +2000 +2000 +2000=10600+8000=18600
+
     //9.
+    auto lw= new QListWidget;
+    auto tw= new QTableWidget;
+
+    //10.
     std::cout<<"create window success"<<std::endl;
 }

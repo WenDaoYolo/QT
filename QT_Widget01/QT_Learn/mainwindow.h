@@ -14,6 +14,11 @@
 #include<QList>
 #include<QMenu>
 #include<QAction>
+#include<QBoxLayout>
+#include<QValidator>
+#include<QListWidget>
+#include<QTableWidget>
+
 
 class MainWindow:public QMainWindow
 {

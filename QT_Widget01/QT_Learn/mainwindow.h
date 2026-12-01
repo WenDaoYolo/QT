@@ -19,7 +19,6 @@
 #include<QListWidget>
 #include<QTableWidget>
 
-
 class MainWindow:public QMainWindow
 {
     private:

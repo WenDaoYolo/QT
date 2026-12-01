@@ -27,7 +27,6 @@ void MainWindow::BuildLayout2()
 
     QListWidgetItem* qi1=new QListWidgetItem;
     qi1->setText("test101");
-    //...
 
     project_tree->addItem(qi1);
     project_tree->insertItem(0,"hello world");

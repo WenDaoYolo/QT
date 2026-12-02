@@ -25,8 +25,15 @@ void MainWindow::BuildLayout2()
     project_tree->addItem("software");
     project_tree->addItem("development");
 
+    //
     QListWidgetItem* qi1=new QListWidgetItem;
     qi1->setText("test101");
+    qi1->setData(Qt::UserRole,1001);
+    qi1->setData(Qt::UserRole+1,"zhangsan");
+
+    int id=qi1->data(Qt::UserRole).toInt();
+    QString str=qi1->data(Qt::UserRole+1).toString();
+    std::cout<<id<<" "<<str.toStdString()<<std::endl;
 
     project_tree->addItem(qi1);
     project_tree->insertItem(0,"hello world");

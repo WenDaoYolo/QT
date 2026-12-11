@@ -11,6 +11,12 @@ MainWindow::MainWindow(QWidget* parent)
     QHBoxLayout* lyt=new QHBoxLayout;
     QWidget* ctr=new QWidget;
 
+    //调整每一行固定高度、调整某一行固定高度、根据内容自适应高度(一次性)、根据内容自适应高度(持续性)
+    tab->verticalHeader()->setDefaultSectionSize(20);
+    tab->setRowHeight(0,40);
+    tab->resizeRowsToContents();
+    tab->verticalHeader()->setSectionResizeMode(QHeaderView::ResizeToContents);
+
     //添加普通文本
     QTableWidgetItem* item1Name=new QTableWidgetItem;
     QTableWidgetItem* item1Sex=new QTableWidgetItem;

@@ -4,6 +4,7 @@
 #include <QHBoxLayout>
 #include<QComboBox>
 #include<iostream>
+#include<QHeaderView>
 
 class MainWindow : public QMainWindow
 {

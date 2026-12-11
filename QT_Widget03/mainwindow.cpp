@@ -14,7 +14,9 @@ MainWindow::MainWindow(QWidget* parent)
     //添加普通文本
     QTableWidgetItem* item1Name=new QTableWidgetItem;
     QTableWidgetItem* item1Sex=new QTableWidgetItem;
-    QStringList header={"姓名","性别","年龄","电话","地址","备注"};//标签文本数小于实际列数时自动填充列序号
+
+    //设置表格标题行：标签文本数小于实际列数时自动填充列序号
+    QStringList header={"姓名","性别","年龄","电话","地址","备注"};
     tab->setHorizontalHeaderLabels(header);
 
     item1Name->setText("张三");

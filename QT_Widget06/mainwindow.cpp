@@ -42,15 +42,29 @@ void CustomPopWindow(QWidget* parent)
         std::cout<<"other"<<std::endl;
 }
 
+void MainWindow::Test101(){ std::cout<<"this is test 101"<<std::endl; }
+void Test102(){ std::cout<<"this is test 102"<<std::endl; };
+
 MainWindow::MainWindow(QWidget* parent)
 {
     setWindowTitle("QT_Learn06");
     setFixedSize(500,500);
 
+    auto b1=new QPushButton("test1");
+    auto b2=new QPushButton("test2");
+    auto b3=new QPushButton("test3");
+    auto b4=new QPushButton("PopWindow");
+    auto hlayout=new QHBoxLayout;
+    auto cen=new QWidget;cen->setLayout(hlayout);setCentralWidget(cen);
+    hlayout->addWidget(b1);hlayout->addWidget(b2);hlayout->addWidget(b3);hlayout->addWidget(b4);
+
+    connect(b1,&QPushButton::clicked,this,&MainWindow::Test101);
+    connect(b2,&QPushButton::clicked,this,&Test102);
+    connect(b3,&QPushButton::clicked,this,[](){ std::cout<<"this is test 103"<<std::endl; });
+    connect(b4,&QPushButton::clicked,this,[this](){ CustomPopWindow(this); });
+
     //StaticPopWindow(this);
     //CustomPopWindow(this);
-
-    //...
 }
 
 MainWindow::~MainWindow(){}

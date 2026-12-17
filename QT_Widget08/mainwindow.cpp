@@ -11,7 +11,8 @@ MainWindow::MainWindow(QWidget *parent):QMainWindow(parent)
     auto customButton=new CustomButton;
     hlyout->addWidget(customButton);
 
-
+    auto customEdit=new CustomLineEdit;
+    hlyout->addWidget(customEdit);
 }
 
 MainWindow::~MainWindow(){}

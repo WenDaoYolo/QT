@@ -8,11 +8,13 @@ CONFIG += c++17
 
 SOURCES += \
     custombutton.cpp \
+    customlineedit.cpp \
     main.cpp \
     mainwindow.cpp
 
 HEADERS += \
     custombutton.h \
+    customlineedit.h \
     mainwindow.h
 
 FORMS += \

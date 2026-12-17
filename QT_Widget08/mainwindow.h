@@ -1,6 +1,7 @@
 #include<QMainWindow>
 #include<QBoxLayout>
 #include "custombutton.h"
+#include "customlineedit.h"
 
 class MainWindow : public QMainWindow
 {

@@ -2,8 +2,7 @@
 
 CustomButton::CustomButton()
 {
-    button_=new QPushButton("custom button");
-    setText(button_->text());
+    this->setText("custom button");
     setMouseTracking(true);
 }
 

@@ -17,6 +17,7 @@ MainWindow::MainWindow(QWidget *parent):QMainWindow(parent)
     auto view2=new QListView;
     view1->setModel(mod1);view2->setModel(mod1);
     hlyout->addWidget(view1);hlyout->addWidget(view2);
+    //获取当前点击项...
 
     //通用表格
     auto mod2=new QStandardItemModel(0,3);mod2->setHorizontalHeaderLabels({" 姓名","年龄","性别"});
